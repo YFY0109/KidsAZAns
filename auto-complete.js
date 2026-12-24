@@ -193,17 +193,17 @@
     const style = document.createElement('style');
     style.id = 'kaz-oneclick-style';
     style.textContent =
-      '.kaz-oneclick{position:absolute;top:8px;right:8px;z-index:9999;' +
-      'padding:4px 7px;border:0;border-radius:5px;background:#89b4fa;' +
+      '.kaz-oneclick,.kaz-download{position:absolute;top:8px;right:8px;z-index:9999;' +
+      'display:inline-flex;align-items:center;justify-content:center;' +
+      'white-space:nowrap;width:auto;min-width:max-content;' +
+      'padding:4px 7px;border:0;border-radius:5px;' +
       'color:#1e1e2e;font-size:11px;font-weight:700;line-height:1.2;' +
       'cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35);}' +
+      '.kaz-oneclick{background:#89b4fa;}' +
       '.kaz-oneclick:hover{background:#b4d0fb;}' +
       '.kaz-oneclick.kaz-busy{background:#f9e2af;}' +
       '.kaz-oneclick.kaz-error{background:#f38ba8;color:#1e1e2e;}' +
-      '.kaz-download{position:absolute;top:8px;right:8px;z-index:9999;' +
-      'padding:4px 7px;border:0;border-radius:5px;background:#a6e3a1;' +
-      'color:#1e1e2e;font-size:11px;font-weight:700;line-height:1.2;' +
-      'cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35);}' +
+      '.kaz-download{background:#a6e3a1;}' +
       '.kaz-download:hover{background:#c7f0c4;}' +
       '.kaz-download.kaz-busy{background:#f9e2af;}';
     document.documentElement.appendChild(style);
@@ -352,7 +352,7 @@
           return b.title === title;
         });
         if (!book) return;
-        const container = card.querySelector('.card-wrapper') || card;
+        const container = card.querySelector('.card') || card;
         addButton(container, book, false);
         addDownloadButton(container, book, false);
       });
@@ -376,8 +376,9 @@
         clean(card.querySelector('.visuallyHidden')?.innerText);
       const book = byTitle[title];
       if (book) {
-        addButton(card, book, true);
-        addDownloadButton(card, book, true);
+        const container = card.querySelector('.card') || card;
+        addButton(container, book, true);
+        addDownloadButton(container, book, true);
       }
     });
   }

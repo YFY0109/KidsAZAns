@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Kids A-Z 答案助手",
-  "version": "1.6",
+  "version": "1.6.1",
   "description": "Kids A-Z 答案助手：测验答案、页面高亮、学生自动登录、一键完成与书籍下载。",
   "homepage_url": "https://github.com/YFY0109/KidsAZAns",
   "permissions": ["storage", "activeTab", "downloads"],

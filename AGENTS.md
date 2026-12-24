@@ -46,6 +46,7 @@ Kids A-Z 答案助手：一个纯静态的 Chrome MV3 扩展，拦截 Kids A-Z �
 - Quiz 在 Read 完成前是锁定的；未勾 Read 时后台会自动补前置 Read。含开放题（`choices` 为空）时不要硬提交，直接报告无法自动完成。
 - Reading Room 卡片的活动 ID 来自 `angular.element(card).scope().$ctrl.resource.deliveries`；Title/collectionId 也在同一对象。不要在 `.activity_link` 上找 `href`，它通常为空。
 - 一键完成入口两个配置项 `autoCompleteCardEnabled` / `autoCompletePopupEnabled` 不互斥；弹窗书目接口是 `getAutoCompleteBooks`。Listen 的完成判定仍是 best-effort，默认关闭。
+- 书卡上的“一键完成/下载”必须挂在视觉卡片 `.card`（不是更宽的 `.card-wrapper`）上，并保留 `white-space:nowrap` + `min-width:max-content`；否则 Level Up 的按钮会竖排并掉到卡片外。
 - 一键完成默认 `autoCompleteRead: true`、`autoCompleteQuiz: true`、`autoCompleteListen: false`、`readingSecondsPerPage: 10`；两个入口默认开启。已实测《All Kinds of Buttons》：Read 50 星、Quiz 5/5 150 星，`autoCompleteStatus.success=true`。
 - 书卡按钮和弹窗书目会过滤 `hasPendingStep`：所选步骤都完成的书不显示。完成一本书后需要刷新书目页，Reading Room 的状态才会从服务器重新拉取；不要用旧页面判断是否完成。
 - 下载资源在 `mi.content.kidsa-z.com`，页面和内容脚本直接 `fetch` 会被 CORS 拒绝；必须由 `background.js` 凭 host 权限抓取，再以 base64/data URL 交给 `chrome.downloads`。大尺寸 data URL 会丢失 filename，必须用 `chrome.downloads.onDeterminingFilename` 强制书名；Chrome 会把文件名里的空格换成下划线。
